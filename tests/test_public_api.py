@@ -227,6 +227,44 @@ def test_camera_and_missing_detector_errors(monkeypatch):
         uv.create(rule=rule, manager=empty)
 
 
+def test_missing_video_path_is_reported_as_invalid_configuration(tmp_path):
+    video_path = tmp_path / "missing.mp4"
+    vision = uv.create(rule={
+        "rule_id": "hand_present",
+        "condition": {"kind": "CONDITION", "operator": "ENTITY_PRESENT", "entity_type": "hand"},
+    }, source=uv.Video(video_path), manager=_manager())
+    with pytest.raises(InvalidConfigurationError) as exc:
+        vision.start(max_frames=1)
+    assert str(video_path) in str(exc.value)
+
+
+def test_invalid_provider_configuration_includes_validation_detail():
+    with pytest.raises(InvalidConfigurationError, match="not_supported"):
+        uv.create(config={
+            "rule": {
+                "rule_id": "object_present",
+                "condition": {"kind": "CONDITION", "operator": "ENTITY_PRESENT", "entity_type": "object"},
+            },
+            "provider_backends": [{
+                "provider": "not_supported", "backend": "objects", "model_path": "local.pt",
+            }],
+        })
+
+
+def test_corrupt_mediapipe_model_is_not_reported_as_missing_runtime(monkeypatch):
+    class BrokenModelHandsBackend(HandsBackend):
+        def initialize(self):
+            raise PerceptionError("Could not load mediapipe_hand_landmarker model corrupt.task: invalid task")
+
+    source = _api_source(monkeypatch)
+    vision = uv.create(rule={
+        "rule_id": "hand_present",
+        "condition": {"kind": "CONDITION", "operator": "ENTITY_PRESENT", "entity_type": "hand"},
+    }, source=source, manager=_manager(BrokenModelHandsBackend()))
+    with pytest.raises(ModelUnavailableError, match="corrupt.task"):
+        vision.start(max_frames=1)
+
+
 def test_preview_uses_real_scene_boxes_and_quit_key(monkeypatch):
     source = _api_source(monkeypatch)
     calls = []

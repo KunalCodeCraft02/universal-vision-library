@@ -264,12 +264,20 @@ class Vision:
             raise MissingDetectorError("A required detector is not available in this configuration") from exc
         except PerceptionError as exc:
             message = str(exc).casefold()
+            if "video file does not exist" in message:
+                raise InvalidConfigurationError(
+                    f"The configured video file does not exist: {self.config.input_path}"
+                ) from exc
             if "model file not found" in message:
-                raise ModelUnavailableError("A required local perception model file is missing") from exc
+                raise ModelUnavailableError(f"A required local perception model file is missing: {exc}") from exc
+            if ("could not load" in message or "could not initialize" in message) and "model" in message:
+                raise ModelUnavailableError(f"A local perception model could not be loaded: {exc}") from exc
             if self.config.input_kind == InputKind.CAMERA and ("camera" in message or "video source" in message):
                 raise CameraUnavailableError("The configured camera or media source is unavailable") from exc
-            if "mediapipe" in message:
-                raise MissingDetectorError("The required local perception runtime is not installed") from exc
+            if ("mediapipe tasks adapters require the optional 'mediapipe' dependency" in message
+                    or "mediapipe holistic requires the optional 'mediapipe>=0.10.33' dependency" in message
+                    or "installed mediapipe does not expose required holistic api" in message):
+                raise MissingDetectorError(f"The required local MediaPipe runtime is unavailable: {exc}") from exc
             if "ultralytics" in message and ("optional dependency" in message or "not installed" in message):
                 raise MissingDetectorError("Install the optional Ultralytics runtime in this environment") from exc
             raise VisionError("A local perception backend failed while processing input") from exc
@@ -333,7 +341,9 @@ def create(instruction: str | RuleDefinition | None = None, *, rule: RuleDefinit
             settings = VisionConfig(**values)
         if settings.rule is not None and not isinstance(settings.rule, RuleDefinition):
             settings = settings.model_copy(update={"rule": RuleDefinition.model_validate(settings.rule)})
-    except (ValidationError, ValueError, TypeError) as exc:
+    except ValidationError as exc:
+        raise InvalidConfigurationError(f"The vision configuration is invalid: {exc}") from exc
+    except (ValueError, TypeError) as exc:
         raise InvalidConfigurationError("The vision configuration is invalid") from exc
 
     built_in_manager = manager is None
