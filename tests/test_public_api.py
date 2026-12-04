@@ -12,7 +12,7 @@ from universal_vision.errors import (CameraUnavailableError, InvalidCallbackErro
                                      ClarificationRequiredError, InvalidConfigurationError, InvalidInstructionError,
                                      LocalLLMUnavailableError, MissingDetectorError,
                                      ModelUnavailableError, UnsupportedDetectionError,
-                                     VisionError)
+                                     PreviewUnavailableError, VisionError)
 from universal_vision.perception.manager import PerceptionManager
 from universal_vision.perception.models import Detection, DetectionBatch, DetectorCapabilities
 from universal_vision.scene.entities import EntityType
@@ -128,6 +128,8 @@ def test_on_off_decorator_routing_and_start_stop(monkeypatch):
     assert wrong_channel == []
     assert source.closed_for_test
     vision.stop()  # idempotent after start's graceful cleanup
+    with pytest.raises(VisionError, match="already stopped"):
+        vision.start()
 
 
 def test_callback_validation_and_off_all(monkeypatch):
@@ -219,12 +221,57 @@ def test_camera_and_missing_detector_errors(monkeypatch):
                        provider=MockLLMProvider([response()]))
     with pytest.raises(CameraUnavailableError):
         vision.start()
+    assert camera.closed_for_test
 
     empty = PerceptionManager()
     rule = {"rule_id": "hand", "condition": {"kind": "CONDITION", "operator": "ENTITY_PRESENT",
                                                  "entity_type": "hand"}}
     with pytest.raises(MissingDetectorError):
         uv.create(rule=rule, manager=empty)
+
+
+def test_camera_disconnect_is_reported_and_source_is_released():
+    class DisconnectingCamera(MockCamera):
+        def read(self):
+            if self.frames:
+                return self.frames.pop(0)
+            raise PerceptionError("Camera 0 failed to provide a frame")
+
+    source = DisconnectingCamera()
+    vision = uv.create("Detect visible hands", source=source, manager=_manager(),
+                       provider=MockLLMProvider([response()]))
+    with pytest.raises(CameraUnavailableError, match="Camera 0 failed"):
+        vision.start()
+    assert source.closed_for_test
+
+
+def test_invalid_camera_index_is_rejected():
+    rule = {"rule_id": "hand_present", "condition": {
+        "kind": "CONDITION", "operator": "ENTITY_PRESENT", "entity_type": "hand",
+    }}
+    with pytest.raises(InvalidConfigurationError, match="camera_index"):
+        uv.create(config={"rule": rule, "camera_index": -1})
+
+
+def test_missing_local_hand_model_is_reported_and_source_is_released(tmp_path, monkeypatch):
+    import importlib
+
+    api_module = importlib.import_module("universal_vision.api")
+    source = _api_source(monkeypatch)
+    monkeypatch.setattr(api_module, "_make_source", lambda _config: source)
+    vision = uv.create(config={
+        "rule": {
+            "rule_id": "hand_present",
+            "condition": {"kind": "CONDITION", "operator": "ENTITY_PRESENT", "entity_type": "hand"},
+        },
+        "provider_backends": [{
+            "provider": "mediapipe", "backend": "hands",
+            "model_path": str(tmp_path / "missing-hand.task"),
+        }],
+    })
+    with pytest.raises(ModelUnavailableError, match="missing-hand.task"):
+        vision.start(max_frames=1)
+    assert source.closed_for_test
 
 
 def test_missing_video_path_is_reported_as_invalid_configuration(tmp_path):
@@ -292,6 +339,33 @@ def test_preview_uses_real_scene_boxes_and_quit_key(monkeypatch):
                        provider=MockLLMProvider([response()]))
     assert vision.preview() == 1
     assert {"box", "label", "show", "destroy"}.issubset(calls)
+    assert source.closed_for_test
+
+
+def test_preview_reports_gui_display_failure_and_releases_source(monkeypatch):
+    source = _api_source(monkeypatch)
+
+    class UnavailableGUI:
+        INTER_AREA = 1
+        INTER_LINEAR = 2
+        FONT_HERSHEY_SIMPLEX = 0
+        LINE_AA = 1
+        def resize(self, image, size, interpolation=None):
+            return np.zeros((size[1], size[0], image.shape[2]), dtype=image.dtype)
+        def rectangle(self, *args): pass
+        def circle(self, *args): pass
+        def line(self, *args): pass
+        def putText(self, *args): pass
+        def imshow(self, *args): raise RuntimeError("GUI backend unavailable")
+        def waitKey(self, *args): return 0
+        def destroyWindow(self, *args): pass
+
+    monkeypatch.setitem(__import__("sys").modules, "cv2", UnavailableGUI())
+    vision = uv.create("Detect visible hands", source=source, manager=_manager(),
+                       provider=MockLLMProvider([response()]))
+    with pytest.raises(PreviewUnavailableError, match="preview"):
+        vision.preview()
+    assert source.closed_for_test
 
 
 def test_preview_overlay_failure_does_not_turn_into_inference_failure(monkeypatch):
@@ -332,16 +406,25 @@ def test_config_gpu_selection_is_preserved():
 
 
 def test_default_mediapipe_configuration_registers_lazy_backends_without_loading_runtime():
+    import subprocess
     import sys
-    from universal_vision.api import _make_manager
 
-    config = uv.VisionConfig(instruction="Detect visible hands")
-    manager = _make_manager(config)
+    check_lazy_import = """
+import sys
+import universal_vision as uv
+from universal_vision.api import _make_manager
+
+assert "mediapipe" not in sys.modules
+manager = _make_manager(uv.VisionConfig(instruction="Detect visible hands"))
+try:
     assert len(manager.names()) == 4
     assert "mediapipe" not in sys.modules
-    assert all(not manager.get_capabilities(name).features == frozenset() for name in manager.names())
+    assert all(manager.get_capabilities(name).features for name in manager.names())
     assert manager.get("mediapipe_hand_landmarker").metadata["provider"] == "mediapipe"
+finally:
     manager.close()
+"""
+    subprocess.run([sys.executable, "-c", check_lazy_import], check=True)
 
 
 def test_closed_provider_config_rejects_unknown_fields(tmp_path):

@@ -53,7 +53,10 @@ The scene callback runs on the preview processing path; keep it short and
 non-blocking. Use the `Vision.on(...)` event handlers for asynchronous rule
 events. Press `q` to stop camera/video preview. Image preview waits for a key.
 Preview requires OpenCV with GUI support; `Vision.start()` is the headless
-event-processing API and does not provide scene callbacks.
+event-processing API and does not provide scene callbacks. If the GUI backend
+cannot display or poll the preview window, `preview()` raises
+`PreviewUnavailableError` and releases the session resources. Camera open and
+capture failures are surfaced as `CameraUnavailableError`.
 
 ## Explicit rules
 

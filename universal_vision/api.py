@@ -139,6 +139,7 @@ class Vision:
         frame_number = 0
         previous_frame_time: float | None = None
         display_fps = 0.0
+        display_errors: list[Exception] = []
 
         def show(frame, scene: SceneState) -> None:
             nonlocal frame_number, previous_frame_time, display_fps
@@ -170,6 +171,7 @@ class Vision:
                 cv2.imshow(window_name, canvas)
             except Exception as exc:
                 logger.warning("Preview display failed (%s); stopping preview", type(exc).__name__)
+                display_errors.append(exc)
                 self._engine.request_stop()
                 return
             wait = 0 if isinstance(self._source, ImageSource) else 1
@@ -178,10 +180,14 @@ class Vision:
                     self._engine.request_stop()
             except Exception as exc:
                 logger.warning("Preview input failed (%s); stopping preview", type(exc).__name__)
+                display_errors.append(exc)
                 self._engine.request_stop()
 
         try:
-            return self._execute(max_frames=max_frames, on_frame=show)
+            processed = self._execute(max_frames=max_frames, on_frame=show)
+            if display_errors:
+                raise PreviewUnavailableError("Could not display or control the preview window") from display_errors[0]
+            return processed
         except Exception as exc:
             if isinstance(exc, VisionError):
                 raise
@@ -282,6 +288,12 @@ class Vision:
                 raise MissingDetectorError("Install the optional Ultralytics runtime in this environment") from exc
             raise VisionError("A local perception backend failed while processing input") from exc
         except EngineError as exc:
+            cause = exc.__cause__
+            if (self.config.input_kind == InputKind.CAMERA and isinstance(cause, PerceptionError)
+                    and ("camera" in str(cause).casefold() or "video source" in str(cause).casefold())):
+                raise CameraUnavailableError(
+                    f"The configured camera failed while providing frames: {cause}"
+                ) from exc
             raise VisionError("The vision pipeline could not continue; inspect debug diagnostics") from exc
         except Exception as exc:
             logger.error("Unexpected pipeline failure: %s", type(exc).__name__)

@@ -25,11 +25,36 @@ Preview opens a GUI window and requires OpenCV GUI support. Press `q` to stop.
 For headless processing, use `Vision.start()` with event handlers; that API
 does not deliver scene callbacks.
 
+## Webcam quick start
+
+With the existing local model at `models/hand_landmarker.task` and a GUI-capable
+OpenCV installation, run the bounded webcam example from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe examples\webcam_quick_start.py --camera 0
+```
+
+Camera index 0 is the default. Use `--camera N` to select another non-negative
+index and `--duration N` for a shorter run; the duration cannot exceed 30
+seconds. Press `q` in the preview to stop sooner. The example uses UVL's
+explicit hand-presence rule, MediaPipe provider, per-frame scene callback,
+event callback, and annotated preview. Webcam frames remain in memory and are
+not written to disk.
+
+The hand adapter supplies 21 landmarks and handedness confidence, but does not
+provide a separate detection-confidence value; the example reports that value
+as unavailable rather than estimating it. A hand-presence event is emitted on
+the rule transition, not for every frame that continues to contain a hand.
+See [the public API guide](public-api.md) for camera sources, callbacks, preview,
+and lifecycle details.
+
 ## What the example demonstrates
 
 [examples/quick_start.py](../examples/quick_start.py) configures an explicit
 rule, an existing local video and hand model, static/temporal gesture
 recognition, a rule-event callback, and `Vision.preview(on_scene=...)`.
+[examples/webcam_quick_start.py](../examples/webcam_quick_start.py) applies the
+same public workflow to a bounded live webcam session.
 `SceneState` is the provider-independent output contract. The event handler
 runs on UVL's bounded callback worker; the per-frame scene callback is
 synchronous on the preview processing path.

@@ -286,6 +286,33 @@ def test_camera_video_and_image_sources_handle_reads(tmp_path: Path, monkeypatch
     assert image.read() is None
 
 
+def test_camera_source_open_failure_releases_capture(monkeypatch) -> None:
+    import universal_vision.perception.sources as sources
+
+    class ClosedCapture:
+        released = False
+
+        def isOpened(self):
+            return False
+
+        def release(self):
+            self.released = True
+
+    class FakeCv2:
+        def __init__(self):
+            self.capture = ClosedCapture()
+
+        def VideoCapture(self, _source):
+            return self.capture
+
+    fake_cv = FakeCv2()
+    monkeypatch.setattr(sources, "_opencv", lambda: fake_cv)
+    camera = OpenCVCameraSource(99)
+    with pytest.raises(PerceptionError, match="Could not open video source"):
+        camera.initialize()
+    assert fake_cv.capture.released
+
+
 def test_media_pipe_task_model_errors_are_clear(tmp_path: Path) -> None:
     missing = tmp_path / "missing.task"
     detector = MediaPipeHandLandmarker(missing)
