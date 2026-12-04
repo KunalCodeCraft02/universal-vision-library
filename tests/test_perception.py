@@ -222,6 +222,36 @@ def test_preprocessor_converts_bgr_to_rgb_without_requiring_cv2() -> None:
     assert converted.image.tolist() == [[[3, 2, 1]]]
 
 
+def test_mediapipe_adapter_advances_distinct_timestamps_that_round_to_same_ms() -> None:
+    timestamps = []
+
+    class FakeMediaPipe:
+        ImageFormat = SimpleNamespace(SRGB="SRGB")
+
+        @staticmethod
+        def Image(*, image_format, data):
+            return SimpleNamespace(image_format=image_format, data=data)
+
+    class FakeTask:
+        def detect_for_video(self, _image, timestamp_ms):
+            timestamps.append(timestamp_ms)
+            return SimpleNamespace()
+
+        def close(self):
+            pass
+
+    detector = MediaPipeHandLandmarker("unused.task")
+    detector._mp = FakeMediaPipe()
+    detector._task = FakeTask()
+
+    detector.detect(frame(1, timestamp=1.0001, color="BGR"))
+    detector.detect(frame(2, timestamp=1.0002, color="BGR"))
+
+    assert timestamps == [1000, 1001]
+    with pytest.raises(PerceptionError, match="Frame timestamps must increase strictly"):
+        detector.detect(frame(3, timestamp=1.0002, color="BGR"))
+
+
 def test_camera_video_and_image_sources_handle_reads(tmp_path: Path, monkeypatch) -> None:
     import universal_vision.perception.sources as sources
 

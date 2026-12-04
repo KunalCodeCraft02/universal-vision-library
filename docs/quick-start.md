@@ -48,6 +48,38 @@ the rule transition, not for every frame that continues to contain a hand.
 See [the public API guide](public-api.md) for camera sources, callbacks, preview,
 and lifecycle details.
 
+For bounded camera-versus-video diagnostics, use the local model and inspect
+the JSON-lines output in the terminal:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_webcam_reliability.py --source camera --camera 0 --duration 10
+.\.venv\Scripts\python.exe scripts\validate_webcam_reliability.py --source video --video data\videos\hand_gestures.mp4 --duration 10
+```
+
+The diagnostic runner uses the same MediaPipe adapter and thresholds, reports
+capture and per-frame inference metrics, and keeps image data in memory only.
+It does not write webcam frames or diagnostic logs. See the
+[Phase 11.2.1 investigation report](PHASE11_2_1_WEBCAM_RELIABILITY_REPORT.md)
+for the current findings and limitations.
+
+For same-frame isolation across direct MediaPipe, the UVL adapter, and the UVL
+public event pipeline, run the positive video control first:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\isolate_mediapipe_pipeline.py --source video --video data\videos\hand_gestures.mp4 --max-frames 12
+```
+
+After confirming operator readiness, capture a bounded camera sample:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\isolate_mediapipe_pipeline.py --source camera --camera 0 --duration 10 --max-frames 240 --preview
+```
+
+The pipeline-isolation diagnostic keeps frames in memory, compares the actual
+RGB arrays supplied to both MediaPipe paths, and writes no images or recordings.
+See the [Phase 11.2.2 report](PHASE11_2_2_PIPELINE_ISOLATION_REPORT.md) for
+results and limitations.
+
 ## What the example demonstrates
 
 [examples/quick_start.py](../examples/quick_start.py) configures an explicit

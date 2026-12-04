@@ -21,6 +21,10 @@ _POSE_NAMES = (
 )
 
 
+def _video_timestamp_ms(timestamp_seconds: float, previous_timestamp_ms: int) -> int:
+    return max(round(timestamp_seconds * 1000), previous_timestamp_ms + 1)
+
+
 class _MediaPipeTaskDetector(ABC):
     task_name: str
     entity_type: EntityType
@@ -40,6 +44,7 @@ class _MediaPipeTaskDetector(ABC):
         self._mp = None
         self._task = None
         self._last_timestamp_ms = -1
+        self._last_timestamp_seconds: float | None = None
         self._preprocessor = FramePreprocessor(output_color_space="RGB")
 
     @property
@@ -86,9 +91,10 @@ class _MediaPipeTaskDetector(ABC):
             raise PerceptionError(f"{self.task_name} detector is not initialized")
         if frame.timestamp < 0:
             raise PerceptionError("Frame timestamp must be non-negative")
-        timestamp_ms = round(frame.timestamp * 1000)
-        if timestamp_ms <= self._last_timestamp_ms:
-            raise PerceptionError("MediaPipe video timestamps must increase strictly in milliseconds")
+        if (self._last_timestamp_seconds is not None
+                and frame.timestamp <= self._last_timestamp_seconds):
+            raise PerceptionError("Frame timestamps must increase strictly")
+        timestamp_ms = _video_timestamp_ms(frame.timestamp, self._last_timestamp_ms)
         try:
             normalized = self._preprocessor.process(frame)
             mp_image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=normalized.image)
@@ -96,6 +102,7 @@ class _MediaPipeTaskDetector(ABC):
         except Exception as exc:
             raise PerceptionError(f"{self.task_name} inference failed: {exc}") from exc
         self._last_timestamp_ms = timestamp_ms
+        self._last_timestamp_seconds = frame.timestamp
         return result
 
     def process_frame(self, frame: Frame) -> DetectionBatch:
@@ -114,6 +121,7 @@ class _MediaPipeTaskDetector(ABC):
         task, self._task = self._task, None
         self._mp = None
         self._last_timestamp_ms = -1
+        self._last_timestamp_seconds = None
         if task is not None:
             try:
                 task.close()

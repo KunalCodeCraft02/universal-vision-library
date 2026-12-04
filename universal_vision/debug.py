@@ -160,10 +160,15 @@ def append_hand_feature_panel(canvas, scene: SceneState, *, width: int = 380):
               if item.entity_id in entities and entities[item.entity_id].entity_type.value in {"body", "person"}
               and isinstance(item.attributes.get("raised_hand_recognition"), dict)]
     if not hands and not bodies:
-        cv2.putText(panel, "No hands or raised-hand pose results", (22, 118), cv2.FONT_HERSHEY_SIMPLEX,
+        cv2.putText(panel, "Hands detected: 0", (22, 118), cv2.FONT_HERSHEY_SIMPLEX,
                     .62, (190, 195, 205), 1, cv2.LINE_AA)
+        cv2.putText(panel, "No hand landmarks in this frame", (22, 148), cv2.FONT_HERSHEY_SIMPLEX,
+                    .48, (190, 195, 205), 1, cv2.LINE_AA)
+    else:
+        cv2.putText(panel, f"Hands detected: {len(hands)}", (22, 118), cv2.FONT_HERSHEY_SIMPLEX,
+                    .54, (100, 235, 130), 1, cv2.LINE_AA)
     colors = {"EXTENDED": (100, 235, 130), "FOLDED": (80, 175, 255), "UNKNOWN": (175, 180, 190)}
-    y = 112
+    y = 154
     has_gesture_diagnostics = any(
         isinstance(observation.attributes.get("static_gestures"), dict)
         for _, observation in hands
@@ -205,6 +210,17 @@ def append_hand_feature_panel(canvas, scene: SceneState, *, width: int = 380):
         cv2.putText(panel, f"Tracking ID: {track}", (22, y), cv2.FONT_HERSHEY_SIMPLEX,
                     .43, (180, 195, 210), 1, cv2.LINE_AA)
         y += 29
+        handedness_confidence = observation.attributes.get("handedness_confidence")
+        confidence_text = (f"{handedness_confidence:.2f}"
+                           if isinstance(handedness_confidence, (int, float))
+                           else "unavailable")
+        cv2.putText(panel, f"Detection confidence: "
+                    f"{observation.confidence if observation.confidence is not None else 'unavailable'}",
+                    (22, y), cv2.FONT_HERSHEY_SIMPLEX, .38, (180, 195, 210), 1, cv2.LINE_AA)
+        y += 22
+        cv2.putText(panel, f"Handedness confidence: {confidence_text}", (22, y),
+                    cv2.FONT_HERSHEY_SIMPLEX, .38, (180, 195, 210), 1, cv2.LINE_AA)
+        y += 26
         for finger in ("thumb", "index", "middle", "ring", "pinky"):
             state = states.get(finger, "UNKNOWN")
             if state not in colors:

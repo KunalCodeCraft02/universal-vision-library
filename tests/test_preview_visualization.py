@@ -204,3 +204,24 @@ def test_hand_validation_panel_is_separate_and_preserves_unknown_labels(monkeypa
     assert "Tracking ID: track-1" in cv.text
     assert "Thumb    UNKNOWN" in cv.text
     assert "Index    EXTENDED" in cv.text
+
+
+def test_hand_panel_reports_empty_and_positive_detection_counts_and_confidence(monkeypatch):
+    cv = FakeCV()
+    monkeypatch.setitem(__import__("sys").modules, "cv2", cv)
+    frame, scene = _scene_and_frame()
+    render_scene_overlay(frame, scene.model_copy(update={"entities": (), "observations": ()}),
+                         options=PreviewOptions(show_hand_features=True, max_width=200, max_height=720))
+    assert "Hands detected: 0" in cv.text
+    assert "No hand landmarks in this frame" in cv.text
+
+    observation = scene.observations[0].model_copy(update={
+        "confidence": None,
+        "attributes": {"handedness": "left", "handedness_confidence": .93},
+    })
+    positive = scene.model_copy(update={"observations": (observation,)})
+    render_scene_overlay(frame, positive, options=PreviewOptions(
+        show_hand_features=True, max_width=200, max_height=720))
+    assert "Hands detected: 1" in cv.text
+    assert "Detection confidence: unavailable" in cv.text
+    assert "Handedness confidence: 0.93" in cv.text

@@ -169,6 +169,7 @@ def main() -> int:
     try:
         processed = vision.preview(
             window_name="UVL Webcam Quick Start",
+            show_hand_features=True,
             on_scene=lambda scene: _scene_callback(scene, stats),
         )
         print(f"Preview stopped after {processed} processed frame(s).")
