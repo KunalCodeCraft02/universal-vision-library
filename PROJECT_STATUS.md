@@ -16,9 +16,19 @@ skips require optional local MediaPipe/YOLO model assets. `compileall`, quick
 start CLI/config smoke checks, Markdown-link checks, isolated core wheel and
 editable installs, `.[dev]` dependency installation, and source/wheel content
 inspection passed. The distributions contain the license and third-party
-notices and exclude models, data, tests, and validation videos/logs. The
-hosted Python/platform CI matrix has not yet run; no publication or release
-readiness claim is made. See
+notices and exclude models, data, tests, and validation videos/logs.
+
+### Phase 11.0.1 hosted CI confirmation (2026-12-04)
+
+Hosted CI completed successfully on 2026-12-04 for commit
+[`854779f`](https://github.com/KunalCodeCraft02/universal-vision-library/commit/854779fc36e75a58397e35564f194b29a22f37a2):
+all eight Python 3.11-3.14 Windows/Linux matrix jobs passed, as did the source
+and wheel distribution build ([workflow run](https://github.com/KunalCodeCraft02/universal-vision-library/actions/runs/47375690988)).
+CI does not download model assets, so optional native model/provider
+integrations were not validated. Real-world accuracy, GUI/webcam quick-start
+validation, end-to-end performance benchmarking, and formal release approval
+remain outstanding. The workflow logs also report Node.js runtime deprecation
+warnings; the investigation and follow-up are documented in the
 [V1 release-readiness evidence](docs/V1_RELEASE_READINESS_REPORT.md).
 
 ## Phase 10.6 temporal hand motion

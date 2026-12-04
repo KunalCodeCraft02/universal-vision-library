@@ -35,10 +35,15 @@ approximating them.
 | Optional native providers | The Ultralytics adapter is implemented, but native checkpoint inference and compatibility across target environments remain unverified. Provider/model combinations should be validated locally. |
 
 These are developer-preview capabilities, not a production-readiness or
-general computer-vision accuracy claim. The hosted CI matrix has been
-configured but has not yet been confirmed successful. See
-[project status](PROJECT_STATUS.md) and the [V1 readiness report](docs/V1_RELEASE_READINESS_REPORT.md)
-for current evidence and unresolved checks.
+general computer-vision accuracy claim. Hosted CI passed on 2026-12-04 for
+commit `854779f`: all eight Windows/Linux Python matrix jobs and the source
+and wheel distribution build succeeded ([run](https://github.com/KunalCodeCraft02/universal-vision-library/actions/runs/47375690988)).
+This does not validate optional native model/provider integrations. Broad
+real-world accuracy evaluation, GUI/webcam quick-start validation, end-to-end
+performance benchmarking, and formal release approval remain outstanding.
+See [project status](PROJECT_STATUS.md) and the
+[V1 readiness report](docs/V1_RELEASE_READINESS_REPORT.md) for the evidence
+and remaining gates.
 
 ## Installation
 
