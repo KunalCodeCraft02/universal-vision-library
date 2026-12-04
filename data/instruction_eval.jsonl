@@ -1,0 +1,100 @@
+{"instruction": "Detect visible hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Find hands in the frame", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Recognize when a hand is present", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Report detected hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Tell me whether any hands are visible", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Look for hands in the image", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Identify hand entities", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Detect a person's hand", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Observe the hands in view", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Check whether hands appear in this frame", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities"]}
+{"instruction": "Track both hands across frames", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Follow each visible hand over time", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Keep hand identities stable between frames", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Track a person's left and right hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Maintain IDs for detected hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Track up to two hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Follow both hands as they move", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Keep tracking each hand between frames", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Monitor the same hands across video frames", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Assign persistent tracks to hands", "category": "hands", "expected_disposition": "ready", "expected_modules": ["hands"], "expected_features": ["hands.entities", "hands.tracking"]}
+{"instruction": "Detect a closed fist", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Recognize when the hand forms a fist", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Tell whether fingers are extended", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Detect an open palm gesture", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Classify the hand gesture as thumbs up", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Recognize a peace sign", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Detect when both hands make closed fists", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Check whether the fingers are curled", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Identify a waving hand gesture", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Tell whether the index finger is pointing", "category": "hands", "expected_disposition": "unsupported", "expected_modules": ["hands"], "expected_features": ["hands.gesture_classification"]}
+{"instruction": "Detect visible faces", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Find faces in the camera frame", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Report each detected face", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Check whether a face is present", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Identify face entities in the image", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Look for faces in this frame", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Detect one or more faces", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Observe visible faces", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Tell me if anyone's face is in view", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Locate faces in the scene", "category": "face", "expected_disposition": "ready", "expected_modules": ["face"], "expected_features": ["face.entities"]}
+{"instruction": "Detect when both eyes are closed", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Tell whether the person closes their eyes", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Recognize a blink", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Check if the left eye is open", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Detect closed eyes in a face", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Monitor eye state over time", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Tell whether someone is winking", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Detect when a user closes both eyes", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Measure how long the eyes stay closed", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Recognize a person's eye state", "category": "face", "expected_disposition": "unsupported", "expected_modules": ["face"], "expected_features": ["face.eye_state"]}
+{"instruction": "Detect body landmarks", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Find full body poses in the frame", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Report human skeleton keypoints", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Locate a person's joints", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Detect body landmark points", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Find the visible body in this image", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Track pose landmarks for each person", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Return full-body keypoints", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Detect a human body and its landmarks", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Observe pose keypoints in the video", "category": "body", "expected_disposition": "ready", "expected_modules": ["body"], "expected_features": ["body.entities", "body.landmarks"]}
+{"instruction": "Detect when a person sits down", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Classify the person as standing or sitting", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Recognize a slouching posture", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Tell whether the person is crouching", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Detect a person lying down", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Classify the body posture as seated", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Recognize when someone kneels", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Detect the person standing straight", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Tell whether the user is bending over", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Recognize a person taking a sitting posture", "category": "body", "expected_disposition": "unsupported", "expected_modules": ["body"], "expected_features": ["body.posture_classification"]}
+{"instruction": "Detect cars in the image", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Find bottles in the scene", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Classify visible objects", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Detect people and chairs as objects", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Identify the object class for each detection", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Look for a cup in the frame", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Detect a bicycle", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Find all visible vehicles", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Recognize a book in the image", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Report object labels and detections", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification"]}
+{"instruction": "Detect a car entering the defined region", "category": "objects", "expected_disposition": "clarification", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Alert when a bottle enters the monitored zone", "category": "objects", "expected_disposition": "clarification", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Find objects entering the region", "category": "objects", "expected_disposition": "clarification", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Detect a vehicle crossing into the area", "category": "objects", "expected_disposition": "clarification", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Tell when a person enters the region", "category": "objects", "expected_disposition": "clarification", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Detect when a car enters region [0.1, 0.2, 0.8, 0.9]", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Report a bottle entering region [0.2, 0.1, 0.7, 0.8]", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Detect a car inside region [0.0, 0.0, 0.5, 0.5]", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Find objects that enter region [0.3, 0.2, 0.9, 0.8]", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Notify me when a vehicle enters region [0.1, 0.1, 0.9, 0.9]", "category": "objects", "expected_disposition": "ready", "expected_modules": ["objects"], "expected_features": ["objects.entities", "objects.classification", "objects.bounding_box"]}
+{"instruction": "Detect when a person picks up a bottle", "category": "relationships_temporal", "expected_disposition": "unsupported", "expected_modules": ["relationships"], "expected_features": ["relationships.touching"]}
+{"instruction": "Tell when a hand touches a cup", "category": "relationships_temporal", "expected_disposition": "unsupported", "expected_modules": ["relationships"], "expected_features": ["relationships.touching"]}
+{"instruction": "Alert when a person is near a car", "category": "relationships_temporal", "expected_disposition": "unsupported", "expected_modules": ["relationships"], "expected_features": ["relationships.touching"]}
+{"instruction": "Detect a face oriented toward an object", "category": "relationships_temporal", "expected_disposition": "unsupported", "expected_modules": ["relationships"], "expected_features": ["relationships.touching"]}
+{"instruction": "Find when someone puts a book on a table", "category": "relationships_temporal", "expected_disposition": "unsupported", "expected_modules": ["relationships"], "expected_features": ["relationships.touching"]}
+{"instruction": "Detect a face and then a hand", "category": "temporal_sequences", "expected_disposition": "ready", "expected_modules": ["face", "hands"], "expected_features": ["face.entities", "hands.entities"]}
+{"instruction": "First detect a hand and then detect a face", "category": "temporal_sequences", "expected_disposition": "ready", "expected_modules": ["face", "hands"], "expected_features": ["face.entities", "hands.entities"]}
+{"instruction": "When a face appears followed by a hand, emit an event", "category": "temporal_sequences", "expected_disposition": "ready", "expected_modules": ["face", "hands"], "expected_features": ["face.entities", "hands.entities"]}
+{"instruction": "Detect a hand appearing and then a face appearing", "category": "temporal_sequences", "expected_disposition": "ready", "expected_modules": ["face", "hands"], "expected_features": ["face.entities", "hands.entities"]}
+{"instruction": "Watch for a face first and a hand second", "category": "temporal_sequences", "expected_disposition": "ready", "expected_modules": ["face", "hands"], "expected_features": ["face.entities", "hands.entities"]}

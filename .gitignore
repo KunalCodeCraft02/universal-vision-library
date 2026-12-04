@@ -1,0 +1,65 @@
+# Python environments
+.venv/
+.venv-yolo/
+venv/
+env/
+
+# Python-generated files and test/tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Local configuration, credentials, and certificates
+.env
+.env.*
+!.env.example
+credentials.json
+credentials.*
+secrets.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local model directories and model weights; retain models/README.md
+models-local/
+*.task
+*.tflite
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.engine
+*.pb
+*.safetensors
+*.ckpt
+*.weights
+
+# Local videos, logs, and generated validation artifacts
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.log
+/benchmark-results.txt
+/raised_hand_video_contact.png
+/raised_hand_video_samples.png
+/analyze_existing_open_palm.py
+/diagnose_open_palm.py
+/summarize_gestures.py
+/data/videos/
+/data/**/*.jsonl
+!/data/instruction_eval.jsonl
+!/data/instruction_semantic_regressions.jsonl

@@ -1,0 +1,23 @@
+{"id":"seq-face-hand-a","kind":"sequence","instruction":"Notice the face first, then watch for a hand","expected_sequence":["face","hand"]}
+{"id":"seq-hand-face-a","kind":"sequence","instruction":"Spot the hand first; look for the face afterward","expected_sequence":["hand","face"]}
+{"id":"seq-face-hand-b","kind":"sequence","instruction":"A face should appear before a hand does","expected_sequence":["face","hand"]}
+{"id":"seq-hand-face-b","kind":"sequence","instruction":"Wait for a hand to appear, followed by a face","expected_sequence":["hand","face"]}
+{"id":"track-hands-a","kind":"tracking","instruction":"Track every visible hand as the video advances","model_entity":"hand","expected_tracked":["hand"]}
+{"id":"track-hands-b","kind":"tracking","instruction":"Maintain a stable ID for each hand across frames","model_entity":"hand","expected_tracked":["hand"]}
+{"id":"track-sides","kind":"tracking","instruction":"Track a person's left and right hands independently between frames","model_entity":"hand","expected_tracked":["hand","hand"],"expected_handedness":["left","right"]}
+{"id":"classes-both","kind":"object_classes","instruction":"Recognize both bicycles and bottles in the view","model_entity":"object","expected_classes":["bicycle","bottle"],"expected_combiner":"ALL"}
+{"id":"classes-or","kind":"object_classes","instruction":"Find cars or buses in the scene","model_entity":"object","expected_classes":["car","bus"],"expected_combiner":"ANY"}
+{"id":"classes-three","kind":"object_classes","instruction":"Look for a chair, a laptop, and a cell phone","model_entity":"object","expected_classes":["chair","laptop","cell phone"],"expected_combiner":"ALL"}
+{"id":"multi-face-hand-car","kind":"multi_entity","instruction":"Find a face, a hand, and a car","model_entity":"face","expected_entities":["face","hand","object"],"expected_modules":["face","hands","objects"]}
+{"id":"multi-person-chair","kind":"multi_entity","instruction":"Watch for a person and a chair in the same view","model_entity":"body","expected_entities":["body","object"],"expected_modules":["body","objects"]}
+{"id":"multi-face-hands","kind":"multi_entity","instruction":"Find a face and both hands together","model_entity":"face","expected_entities":["face","hand"],"expected_modules":["face","hands"]}
+{"id":"region-missing","kind":"clarification","instruction":"Alert when a bottle enters the marked area"}
+{"id":"region-invalid","kind":"clarification","instruction":"Detect an object inside region [0.9, 0.1, 0.1, 0.9]"}
+{"id":"unsupported-gesture","kind":"unsupported","instruction":"Classify the hand as a thumbs up"}
+{"id":"unsupported-eye","kind":"unsupported","instruction":"Detect when a person is blinking"}
+{"id":"unsupported-interaction","kind":"unsupported","instruction":"Tell me when someone picks up a cup"}
+{"id":"track-faces","kind":"tracking","instruction":"Follow each face as new frames arrive","model_entity":"face","expected_tracked":["face"]}
+{"id":"track-persons","kind":"tracking","instruction":"Monitor every person throughout the clip","model_entity":"body","expected_tracked":["body"]}
+{"id":"track-objects","kind":"tracking","instruction":"Keep a persistent ID for each chair in the frame","model_entity":"object","expected_tracked":["object"]}
+{"id":"seq-filtered-steps","kind":"sequence_class","instruction":"Watch for a car before a person appears","expected_sequence":["object","body"],"expected_step_classes":["car",null],"expected_modules":["objects","body"]}
+{"id":"seq-no-drop-extra-entity","kind":"unsupported_sequence_loss","instruction":"First detect a hand, then a face, and finally a car"}

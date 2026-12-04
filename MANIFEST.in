@@ -1,0 +1,17 @@
+include README.md
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+recursive-include docs *.md
+recursive-include examples *.py *.md
+prune .venv
+prune .venv-yolo
+prune .pytest_cache
+prune data
+prune models
+prune models-local
+prune scripts
+prune tests
+include models/README.md
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *.mp4 *.webm *.task *.tflite *.gguf *.pt *.jsonl
