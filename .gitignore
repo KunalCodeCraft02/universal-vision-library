@@ -60,6 +60,8 @@ models-local/
 /diagnose_open_palm.py
 /summarize_gestures.py
 /data/videos/
+/data/hand_detection_benchmark/annotations.local.json
+/data/hand_detection_benchmark/results.json
 /data/**/*.jsonl
 !/data/instruction_eval.jsonl
 !/data/instruction_semantic_regressions.jsonl
